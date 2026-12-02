@@ -2,7 +2,7 @@
 # 构建仍只消费 feeds.conf.default 里的 URL^commit（稳）；
 # 本工作流负责把 pin 对齐 tip（新），不自动改第三方 diy-part1 SHA。
 #
-# 定时（周一 16:00 北京）：mode=main + 有变更则自动触发 ImmortalWrt Builder。
+# 定时（周一 02:00 北京）：mode=main + 有 pin 变更则自动触发 ImmortalWrt Builder。
 # 手动：默认 mode=pr；mode=main 时可勾选 open_builder。
 #
 # workflow_dispatch 的 SHA 输入只经 env 传入，并在脚本侧用
@@ -11,8 +11,8 @@ name: Feed Pin Sync
 
 on:
   schedule:
-    # 每周一 16:00 北京时间（08:00 UTC）—— 紧接 upstream-check(15:00)
-    - cron: '0 8 * * 1'
+    # 每周一 02:00 北京时间 = 周日 18:00 UTC（CST=UTC+8）
+    - cron: '0 18 * * 0'
   workflow_dispatch:
     inputs:
       mode:

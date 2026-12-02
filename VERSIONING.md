@@ -57,8 +57,8 @@ git push -f origin main
 
 | 层 | 策略 | 谁来动 |
 |---|---|---|
-| immortalwrt **core** | `master` 浮动；成功构建写入 `.last-immortalwrt-build-sha` | `upstream-check.yml`（周一 15:00 北京） |
-| **packages / luci / routing** | 始终 `src-git …^<sha>` 钉死；定期对齐 tip | `feed-sync.yml` + `scripts/sync-feed-pins.sh` |
+| immortalwrt **core** | `master` 浮动；成功构建写入 `.last-immortalwrt-build-sha` | 手动 Upstream Checker / Builder（定时已收口） |
+| **packages / luci / routing** | 始终 `src-git …^<sha>` 钉死；定期对齐 tip | `feed-sync.yml`（周一 02:00 北京）+ `scripts/sync-feed-pins.sh` |
 | 第三方 community | `diy-part1.sh` 的 `*_SHA` | 人工改 SHA（补丁锚点敏感，不自动跟） |
 
 原则：**构建消费的永远是 pin，不是裸 tip**；「新」来自主动 bump pin，「稳」来自 pin 不变则字节级可复现。
@@ -72,14 +72,16 @@ git push -f origin main
   → `luci-app-homeproxy=y`，拉入 `sing-box` / `firewall4` / `kmod-nft-tproxy` 等；两轮 `make defconfig` 幂等。
 - 2026-11-20：引入 `scripts/sync-feed-pins.sh` + `Feed Pin Sync` 工作流，pin 对齐当时 upstream tip（packages 已含 rust 1.96.1，`patches/060` 将 no-op）。
 - 2026-12-02：Feed Pin Sync 定时改为 **mode=main + 自动 Builder**（有 pin 变更才写/编；手动默认仍 `mode=pr`）。
+- 2026-12-02：定时收口为 **周一 02:00 北京** 仅 Feed Pin Sync；Upstream Checker 去掉 schedule，避免同日双编。
 
 ### 如何跟随上游（日常）
 
-**定时全自动（B 档，当前默认）**
+**定时全自动（当前默认）**
 
-- 每周一 16:00 北京：**Feed Pin Sync** 若 pin 落后 tip → 直接提交 main → 自动 `workflow_dispatch` **ImmortalWrt Builder**
+- 每周一 02:00 北京：**Feed Pin Sync** 若 pin 落后 tip → 直接提交 main → 自动 `workflow_dispatch` **ImmortalWrt Builder**
 - 无漂移则只报告，不写不编
 - 不改 `diy-part1.sh` 第三方 `*_SHA`
+- core 周更不自动编；需要时手动跑 **Upstream Checker** 或 **ImmortalWrt Builder**
 - 失败回退 pin 见下文「只回退官方 feed pin」；关注 Builder 的 `Load custom configuration`
 
 **手动：仍可 PR 审阅**

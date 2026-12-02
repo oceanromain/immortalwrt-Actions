@@ -1,9 +1,8 @@
 name: ImmortalWrt Upstream Checker
 
 on:
-  schedule:
-    # Every Monday 15:00 Asia/Shanghai (07:00 UTC)
-    - cron: '0 7 * * 1'
+  # 定时自动编译已收口到 Feed Pin Sync（周一 02:00 北京，pin 有更新才编）。
+  # 本工作流仅保留手动：查 core master 相对 .last-immortalwrt-build-sha 是否需编。
   workflow_dispatch:
 
 permissions:
@@ -65,7 +64,7 @@ jobs:
           fi
           echo "should_build=${should_build}" >> "${GITHUB_OUTPUT}"
 
-      # 只报告、不改 pin。官方 feed 跟随由 feed-sync.yml（周一 16:00 自动 bump main+Builder）/ 手动触发负责。
+      # 只报告、不改 pin。官方 feed 跟随由 feed-sync.yml（周一 02:00 北京自动 bump main+Builder）/ 手动触发负责。
       - name: Report official feed pin lag
         if: always()
         env:
@@ -81,7 +80,7 @@ jobs:
           rc=$?
           set -e
           if [ "$rc" -eq 2 ]; then
-            echo "::notice title=feeds pin behind upstream::官方 feed pin 落后 tip。周一 16:00 Feed Pin Sync 会自动 bump main 并触发 Builder；也可手动 mode=main/open_builder 或本地 scripts/sync-feed-pins.sh write"
+            echo "::notice title=feeds pin behind upstream::官方 feed pin 落后 tip。周一 02:00 Feed Pin Sync 会自动 bump main 并触发 Builder；也可手动 mode=main/open_builder 或本地 scripts/sync-feed-pins.sh write"
           elif [ "$rc" -ne 0 ]; then
             echo "feed pin check failed rc=${rc}" >&2
             exit "$rc"
