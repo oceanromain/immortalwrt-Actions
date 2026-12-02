@@ -71,16 +71,27 @@ git push -f origin main
   `packages=6d68ffeb…` / `luci=adc898b4…` / `routing=4b9891b9…`
   → `luci-app-homeproxy=y`，拉入 `sing-box` / `firewall4` / `kmod-nft-tproxy` 等；两轮 `make defconfig` 幂等。
 - 2026-11-20：引入 `scripts/sync-feed-pins.sh` + `Feed Pin Sync` 工作流，pin 对齐当时 upstream tip（packages 已含 rust 1.96.1，`patches/060` 将 no-op）。
+- 2026-12-02：Feed Pin Sync 定时改为 **mode=main + 自动 Builder**（有 pin 变更才写/编；手动默认仍 `mode=pr`）。
 
 ### 如何跟随上游（日常）
 
-**推荐：PR 模式（默认）**
+**定时全自动（B 档，当前默认）**
 
-1. Actions → **Feed Pin Sync** → Run workflow → `mode=pr`  
-   （定时：每周一 16:00 北京，有漂移则 force-push 分支 `chore/feed-pins-auto` 并开/更新 PR）
-2. 审 PR 里的 packages/luci/routing 短 SHA → 合并 main
+- 每周一 16:00 北京：**Feed Pin Sync** 若 pin 落后 tip → 直接提交 main → 自动 `workflow_dispatch` **ImmortalWrt Builder**
+- 无漂移则只报告，不写不编
+- 不改 `diy-part1.sh` 第三方 `*_SHA`
+- 失败回退 pin 见下文「只回退官方 feed pin」；关注 Builder 的 `Load custom configuration`
+
+**手动：仍可 PR 审阅**
+
+1. Actions → **Feed Pin Sync** → Run workflow → `mode=pr`（开/更新 `chore/feed-pins-auto`）
+2. 审 packages/luci/routing 短 SHA → 合并 main
 3. Actions → **ImmortalWrt Builder** → Run workflow
 4. 全绿 + 实机冒烟后，可选打 `vN` 标签
+
+**手动：直接写 main + 可选编译**
+
+Feed Pin Sync → `mode=main`，勾选 `open_builder` 则 bump 后立即编。
 
 **本地一手办：**
 
@@ -97,10 +108,6 @@ bash scripts/sync-feed-pins.sh write \
   --luci adc898b447eb4ee8023398182f5d0de2e8817e81 \
   --routing 4b9891b9136259f93294a424507ed24c5e8c1cbd
 ```
-
-**激进：直接写 main（单人仓可用）**
-
-Feed Pin Sync → `mode=main`，可选勾选 `open_builder` 自动触发编译。失败时用下面回退 pin。
 
 ### feed bump 后检查清单
 

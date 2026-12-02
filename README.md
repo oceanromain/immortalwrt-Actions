@@ -104,8 +104,8 @@ Actions → **ImmortalWrt Builder** → Run workflow。编译约 2–3 小时，
 | 节奏 | 工作流 | 作用 |
 |---|---|---|
 | 周一 15:00 北京 | **ImmortalWrt Upstream Checker** | core `master` 有更新则编译；并报告 feed pin 是否落后 tip |
-| 周一 16:00 北京 | **Feed Pin Sync** | 官方 feed pin 落后 tip 时开/更新 PR（默认不直接改 main） |
-| 手动 | **ImmortalWrt Builder** | 合并 feed PR 后出固件 |
+| 周一 16:00 北京 | **Feed Pin Sync** | 官方 feed pin 落后 tip 时直接 bump `feeds.conf.default` 到 main，并自动触发 Builder |
+| 手动 | **ImmortalWrt Builder** / Feed Pin Sync | 随时出固件；Feed Sync 手动默认仍可 `mode=pr` 审 PR |
 
 本地快速对齐官方 feed：
 

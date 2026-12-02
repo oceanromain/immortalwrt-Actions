@@ -2,6 +2,9 @@
 # 构建仍只消费 feeds.conf.default 里的 URL^commit（稳）；
 # 本工作流负责把 pin 对齐 tip（新），不自动改第三方 diy-part1 SHA。
 #
+# 定时（周一 16:00 北京）：mode=main + 有变更则自动触发 ImmortalWrt Builder。
+# 手动：默认 mode=pr；mode=main 时可勾选 open_builder。
+#
 # workflow_dispatch 的 SHA 输入只经 env 传入，并在脚本侧用
 # expand_sha/gh api 校验为合法 commit，避免 shell 拼接注入。
 name: Feed Pin Sync
@@ -13,7 +16,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: check=只报告；pr=有漂移则开/更新 PR；main=直接提交 main（慎用）
+        description: check=只报告；pr=有漂移则开/更新 PR；main=直接提交 main
         type: choice
         options:
           - check
@@ -33,13 +36,14 @@ on:
         required: false
         default: ''
       open_builder:
-        description: 写入 main 成功后是否触发 ImmortalWrt Builder
+        description: 写入 main 成功后是否触发 ImmortalWrt Builder（定时恒为 true）
         type: boolean
         default: false
 
 permissions:
   contents: write
   pull-requests: write
+  actions: write
 
 env:
   TZ: Asia/Shanghai
@@ -59,15 +63,24 @@ jobs:
         env:
           EVENT_NAME: ${{ github.event_name }}
           INPUT_MODE: ${{ inputs.mode }}
+          INPUT_OPEN_BUILDER: ${{ inputs.open_builder }}
         run: |
           set -euo pipefail
           if [ "${EVENT_NAME}" = "schedule" ]; then
-            echo "mode=pr" >> "$GITHUB_OUTPUT"
+            # B 档：定时直接写 main，有 pin 变更则触发编译
+            echo "mode=main" >> "$GITHUB_OUTPUT"
+            echo "open_builder=true" >> "$GITHUB_OUTPUT"
           else
             case "${INPUT_MODE}" in
               check|pr|main) echo "mode=${INPUT_MODE}" >> "$GITHUB_OUTPUT" ;;
               *) echo "invalid mode: ${INPUT_MODE}" >&2; exit 1 ;;
             esac
+            # workflow_dispatch boolean 可能是 true/false 字符串
+            if [ "${INPUT_OPEN_BUILDER}" = "true" ]; then
+              echo "open_builder=true" >> "$GITHUB_OUTPUT"
+            else
+              echo "open_builder=false" >> "$GITHUB_OUTPUT"
+            fi
           fi
 
       - name: Check current pin drift
@@ -231,22 +244,31 @@ jobs:
           git commit -m "chore(feeds): bump pins packages=${p} luci=${l} routing=${r}"
           git push origin main
           echo "changed=true" >> "$GITHUB_OUTPUT"
+          echo "packages=${p}" >> "$GITHUB_OUTPUT"
+          echo "luci=${l}" >> "$GITHUB_OUTPUT"
+          echo "routing=${r}" >> "$GITHUB_OUTPUT"
 
       - name: Trigger firmware build
-        if: steps.mode.outputs.mode == 'main' && steps.main_commit.outputs.changed == 'true' && inputs.open_builder == true
+        id: trigger_builder
+        if: steps.mode.outputs.mode == 'main' && steps.main_commit.outputs.changed == 'true' && steps.mode.outputs.open_builder == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           gh workflow run "ImmortalWrt Builder" --ref main
+          echo "triggered=true" >> "$GITHUB_OUTPUT"
           echo "Triggered ImmortalWrt Builder on main"
 
       - name: Summary
+        if: always()
         env:
           EVENT_NAME: ${{ github.event_name }}
           MODE: ${{ steps.mode.outputs.mode }}
+          OPEN_BUILDER: ${{ steps.mode.outputs.open_builder }}
           BEHIND: ${{ steps.drift.outputs.behind }}
           WRITE: ${{ steps.decide.outputs.write }}
+          MAIN_CHANGED: ${{ steps.main_commit.outputs.changed }}
+          BUILDER: ${{ steps.trigger_builder.outputs.triggered }}
         run: |
           set -euo pipefail
           {
@@ -254,8 +276,11 @@ jobs:
             echo ""
             echo "- event: \`${EVENT_NAME}\`"
             echo "- mode: \`${MODE}\`"
-            echo "- behind_upstream: \`${BEHIND}\`"
-            echo "- write: \`${WRITE}\`"
+            echo "- open_builder: \`${OPEN_BUILDER:-}\`"
+            echo "- behind_upstream: \`${BEHIND:-}\`"
+            echo "- write: \`${WRITE:-}\`"
+            echo "- main_changed: \`${MAIN_CHANGED:-}\`"
+            echo "- builder_triggered: \`${BUILDER:-false}\`"
             if [ -f feed-pin-status.json ]; then
               echo ""
               echo '```json'
