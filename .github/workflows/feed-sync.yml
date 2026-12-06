@@ -3,6 +3,7 @@
 # 本工作流负责把 pin 对齐 tip（新），不自动改第三方 diy-part1 SHA。
 #
 # 定时（周一 02:00 北京）：mode=main + 有 pin 变更则自动触发 ImmortalWrt Builder。
+# 每次运行刷新 README LuCI/核心组件版本表（来自最新 Release manifest）。
 # 手动：默认 mode=pr；mode=main 时可勾选 open_builder。
 #
 # workflow_dispatch 的 SHA 输入只经 env 传入，并在脚本侧用
@@ -155,24 +156,49 @@ jobs:
           echo "---- feeds.conf.default ----"
           cat feeds.conf.default
 
+      - name: Refresh README package versions
+        id: readme
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE_LABEL: Feed Pin Sync
+        run: |
+          set -euo pipefail
+          chmod +x scripts/update-readme-versions.sh
+          scripts/update-readme-versions.sh --source "Feed Pin Sync"
+          if git diff --quiet -- README.md; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            echo "README.md will be committed if mode writes to git"
+          fi
+
       - name: Commit to PR branch
         id: pr_commit
-        if: steps.decide.outputs.write == 'true' && steps.mode.outputs.mode == 'pr'
+        if: steps.mode.outputs.mode == 'pr' && (steps.decide.outputs.write == 'true' || steps.readme.outputs.changed == 'true')
         run: |
           set -euo pipefail
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git checkout -B "${BRANCH_NAME}"
-          git add feeds.conf.default
+          git add feeds.conf.default README.md
           if git diff --cached --quiet; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
-            echo "No file change after write (unexpected if behind=true)."
+            echo "No file change."
             exit 0
+          fi
+          pins_changed=false
+          if git diff --cached --name-only | grep -qx 'feeds.conf.default'; then
+            pins_changed=true
           fi
           p=$(grep -E '^src-git packages ' feeds.conf.default | sed -E 's/.*\^([0-9a-f]+)$/\1/' | cut -c1-12)
           l=$(grep -E '^src-git luci ' feeds.conf.default | sed -E 's/.*\^([0-9a-f]+)$/\1/' | cut -c1-12)
           r=$(grep -E '^src-git routing ' feeds.conf.default | sed -E 's/.*\^([0-9a-f]+)$/\1/' | cut -c1-12)
-          git commit -m "chore(feeds): bump pins packages=${p} luci=${l} routing=${r}"
+          if [ "$pins_changed" = true ]; then
+            msg="chore(feeds): bump pins packages=${p} luci=${l} routing=${r}"
+          else
+            msg="docs(readme): refresh LuCI/core package versions"
+          fi
+          git commit -m "$msg"
           git push -u origin "HEAD:${BRANCH_NAME}" --force
           echo "changed=true" >> "$GITHUB_OUTPUT"
           echo "packages=${p}" >> "$GITHUB_OUTPUT"
@@ -180,7 +206,7 @@ jobs:
           echo "routing=${r}" >> "$GITHUB_OUTPUT"
 
       - name: Open or update pull request
-        if: steps.decide.outputs.write == 'true' && steps.mode.outputs.mode == 'pr' && steps.pr_commit.outputs.changed == 'true'
+        if: steps.mode.outputs.mode == 'pr' && steps.pr_commit.outputs.changed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           PIN_P: ${{ steps.pr_commit.outputs.packages }}
@@ -226,31 +252,43 @@ jobs:
 
       - name: Commit directly to main
         id: main_commit
-        if: steps.decide.outputs.write == 'true' && steps.mode.outputs.mode == 'main'
+        if: steps.mode.outputs.mode == 'main' && (steps.decide.outputs.write == 'true' || steps.readme.outputs.changed == 'true')
         run: |
           set -euo pipefail
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git checkout main
           git pull --ff-only origin main
-          git add feeds.conf.default
+          # 若 Apply feed pins 未跑，工作区仍是旧 pin；README 仍可能已刷新
+          git add feeds.conf.default README.md
           if git diff --cached --quiet; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "pins_changed=false" >> "$GITHUB_OUTPUT"
             exit 0
+          fi
+          pins_changed=false
+          if git diff --cached --name-only | grep -qx 'feeds.conf.default'; then
+            pins_changed=true
           fi
           p=$(grep -E '^src-git packages ' feeds.conf.default | sed -E 's/.*\^([0-9a-f]+)$/\1/' | cut -c1-12)
           l=$(grep -E '^src-git luci ' feeds.conf.default | sed -E 's/.*\^([0-9a-f]+)$/\1/' | cut -c1-12)
           r=$(grep -E '^src-git routing ' feeds.conf.default | sed -E 's/.*\^([0-9a-f]+)$/\1/' | cut -c1-12)
-          git commit -m "chore(feeds): bump pins packages=${p} luci=${l} routing=${r}"
+          if [ "$pins_changed" = true ]; then
+            msg="chore(feeds): bump pins packages=${p} luci=${l} routing=${r}"
+          else
+            msg="docs(readme): refresh LuCI/core package versions"
+          fi
+          git commit -m "$msg"
           git push origin main
           echo "changed=true" >> "$GITHUB_OUTPUT"
+          echo "pins_changed=${pins_changed}" >> "$GITHUB_OUTPUT"
           echo "packages=${p}" >> "$GITHUB_OUTPUT"
           echo "luci=${l}" >> "$GITHUB_OUTPUT"
           echo "routing=${r}" >> "$GITHUB_OUTPUT"
 
       - name: Trigger firmware build
         id: trigger_builder
-        if: steps.mode.outputs.mode == 'main' && steps.main_commit.outputs.changed == 'true' && steps.mode.outputs.open_builder == 'true'
+        if: steps.mode.outputs.mode == 'main' && steps.main_commit.outputs.changed == 'true' && steps.main_commit.outputs.pins_changed == 'true' && steps.mode.outputs.open_builder == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -281,6 +319,7 @@ jobs:
             echo "- write: \`${WRITE:-}\`"
             echo "- main_changed: \`${MAIN_CHANGED:-}\`"
             echo "- builder_triggered: \`${BUILDER:-false}\`"
+            echo "- readme_changed: \`${README_CHANGED:-}\`"
             if [ -f feed-pin-status.json ]; then
               echo ""
               echo '```json'

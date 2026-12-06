@@ -117,6 +117,7 @@ bash scripts/sync-feed-pins.sh write \
 - [ ] `make defconfig` / 编译全绿；`*.manifest` 关注包版本（homeproxy / sing-box / rust 等）
 - [ ] 若某定点补丁在新 tip 上锚点失败：先修 `patches/` 再重编，不要改回裸 tip
 - [ ] 实机冒烟；通过后更新本文件「当前 pin」叙述并可选打标签
+- [ ] README 版本表：Feed Pin Sync / Builder 成功发版后会自动用 `*.manifest` 刷新（`scripts/update-readme-versions.sh`）
 
 ### 只回退官方 feed pin
 
