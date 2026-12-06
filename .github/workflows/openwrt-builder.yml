@@ -172,6 +172,48 @@ jobs:
         body_path: release.txt
         files: ${{ env.FIRMWARE }}/*
 
+    - name: Refresh README package versions
+      if: steps.release.outcome == 'success' && !cancelled()
+      env:
+        GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        SOURCE_LABEL: ImmortalWrt Builder
+      run: |
+        set -euo pipefail
+        MANIFEST="$(ls -1 "${FIRMWARE}"/*.manifest | head -n1)"
+        VERSION_FILE="${FIRMWARE}/version.buildinfo"
+        PUBLISHED_AT="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+        WORK="$(mktemp -d)"
+        git fetch origin main
+        if [ -f "$GITHUB_WORKSPACE/scripts/update-readme-versions.sh" ]; then
+          cp "$GITHUB_WORKSPACE/scripts/update-readme-versions.sh" "$WORK/update-readme-versions.sh"
+        else
+          git show origin/main:scripts/update-readme-versions.sh > "$WORK/update-readme-versions.sh"
+        fi
+        git show origin/main:README.md > "$WORK/README.md"
+        if ! git show origin/main:feeds.conf.default > "$WORK/feeds.conf.default" 2>/dev/null; then
+          git show HEAD:feeds.conf.default > "$WORK/feeds.conf.default" 2>/dev/null || true
+        fi
+        chmod +x "$WORK/update-readme-versions.sh"
+        README_PATH="$WORK/README.md" FEEDS_CONF="$WORK/feeds.conf.default" \
+          "$WORK/update-readme-versions.sh" \
+          --manifest "$MANIFEST" \
+          --version-file "$VERSION_FILE" \
+          --tag "${{ steps.tag.outputs.release_tag }}" \
+          --published-at "$PUBLISHED_AT" \
+          --source "ImmortalWrt Builder"
+        git config user.name 'github-actions[bot]'
+        git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+        git worktree add --detach "$WORK/wt" origin/main
+        cp "$WORK/README.md" "$WORK/wt/README.md"
+        cd "$WORK/wt"
+        git add README.md
+        if git diff --cached --quiet; then
+          echo "README already up to date"
+          exit 0
+        fi
+        git commit -m "docs(readme): refresh package versions from ${{ steps.tag.outputs.release_tag }}"
+        git push origin HEAD:main
+
     - name: Delete workflow runs
       uses: Mattraks/delete-workflow-runs@main
       if: steps.compile.outputs.status == 'success'
