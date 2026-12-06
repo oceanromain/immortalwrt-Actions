@@ -24,7 +24,7 @@
 
 ## 内置软件与版本
 
-> **表更新时间（北京）**：`2026-12-07 06:57 CST`  ·  **触发**：Feed Pin Sync  ·  **版本来源 Release**：[`2026.12.06-1511`](https://github.com/oceanromain/immortalwrt-Actions/releases/tag/2026.12.06-1511) （发布于 `2026-12-06 15:12 CST`）  
+> **表更新时间（北京）**：`2026-12-07 07:58 CST`  ·  **触发**：Feed Pin Sync  ·  **版本来源 Release**：[`2026.12.06-1511`](https://github.com/oceanromain/immortalwrt-Actions/releases/tag/2026.12.06-1511) （发布于 `2026-12-06 15:12 CST`）  
 > **官方 feed pin**：2026-12-01 09:55 CST · packages=`7a34fbb3596b` luci=`6839c87b4da0` routing=`ea8633da9c46`  
 > 版本以该 Release 的 `*.manifest` 为准；Feed Pin Sync 会刷新本表。pin 变更后若尚未编出新固件，表内仍为最近一次成功构建的版本。
 
