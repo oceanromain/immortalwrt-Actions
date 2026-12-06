@@ -129,7 +129,7 @@ git push
 
 ## 第三方源固定 commit
 
-`diy-part1.sh` 顶部集中声明六个第三方源锁定的 commit SHA：
+`diy-part1.sh` 顶部集中声明第三方源锁定的 commit SHA：
 
 ```bash
 LUCKY_SHA=...
@@ -138,6 +138,7 @@ TCPDUMP_SHA=...
 ZABBIX_SHA=...
 TURBOACC_SHA=...
 WRTBWMON_SHA=...
+HONK_SHA=...   # kenzok8/openwrt-honk（= small 的 honk + luci-app-honk）
 ```
 
 构建时每个源都精确检出到对应 SHA；对不上立即中止构建。
@@ -179,6 +180,14 @@ WRTBWMON_SHA=...
   - `patches/*.sh`：动态补丁，按文件名序执行，各带锚点/结果校验
 - `diy-part2.sh` 仅保留约 40 行编排逻辑；重构前后构建产物经隔离源码树逐文件比对，字节一致。
 - 回退方法：单文件版本完整保留在分支 `backup/diy2-monolith-v11`（= v11 提交 `601f4cb`）。恢复时 `git restore --source=backup/diy2-monolith-v11 -- diy-part2.sh`，并删除 `files/ custom/ patches/` 后提交。
+
+### Honk（luci-app-honk + honk）接入（2026-12-06）
+
+- 用户需求对应 [kenzok8/small `luci-app-honk`](https://github.com/kenzok8/small/tree/master/luci-app-honk)；包内容与专用仓 [kenzok8/openwrt-honk](https://github.com/kenzok8/openwrt-honk) 一致（Makefile 字节相同）。
+- 为减小 clone、稳定 pin，`diy-part1.sh` 锁定 `openwrt-honk` commit `b7ef11bcc8c2a1033ee99f62ea6663deb9f2e64e`，拆出 `package/community/{honk,luci-app-honk}`。
+- 包版本：`honk 2026.12.04.3-r2`、`luci-app-honk 2026.12.04.3-r1`；预编译 core/doona 资产 tag `source-46124989576`（x86_64 core SHA-256 已与 release 对账）。
+- `.config`：`CONFIG_PACKAGE_luci-app-honk=y`、`CONFIG_PACKAGE_honk=y`；其余 DEPENDS（`kmod-sched-bpf`、`v2ray-geoip/geosite`、`ucode-mod-socket` 等）由构建期 `make defconfig` 拉入。
+- 无 custom 覆盖、无 patches 锚点；升级只改 `HONK_SHA`。
 
 ## 新版本发布检查清单
 

@@ -29,6 +29,7 @@
 | luci-app-openclash | 0.47.156 | OpenClash 代理 |
 | luci-app-passwall | 26.9.9-r1 | PassWall 代理 |
 | luci-app-homeproxy | LuCI feed pinned | ImmortalWrt 官方 sing-box 代理平台 |
+| luci-app-honk | 2026.12.04.3-r1 | Honk eBPF 透明代理（kenzok8/openwrt-honk，= small/luci-app-honk） |
 | luci-app-tailscale-community | 26.252.03150 | Tailscale 组网 |
 | luci-app-zerotier | 26.252.03150 | ZeroTier 组网 |
 | luci-app-softethervpn | 26.252.03150 | SoftEther VPN（server/client/bridge） |
@@ -56,6 +57,7 @@
 | wireguard-tools / kmod-wireguard | 1.0.20260223-r2 / 6.18.44-r1 |
 | vlmcsd | 2020.03.30~e5990804-r8 |
 | lucky | 2.27.2-r1 |
+| honk | 2026.12.04.3-r2 |
 | xray-core | 26.3.27-r1 |
 | sing-box | 1.12.25-r1 |
 | chinadns-ng | 2025.08.09-r1 |

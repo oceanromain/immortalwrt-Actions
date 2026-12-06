@@ -14,6 +14,8 @@ TCPDUMP_SHA=958650ee4dc57b5d7b987ace47c608aaf179dce0
 ZABBIX_SHA=2a01e4c4a5fe3f92879f1ff3dff0780dc0821b47
 TURBOACC_SHA=530092c532839efb96e9f328d34dbf3adff4b557
 WRTBWMON_SHA=f82f9b393842d2113c3253a4902af50bfc757e1a
+# Honk：kenzok8/small 的 luci-app-honk + honk 同源自 openwrt-honk（专用包仓，更小可 pin）
+HONK_SHA=b7ef11bcc8c2a1033ee99f62ea6663deb9f2e64e
 
 # clone 并检出到指定 SHA，校验失败即中止构建
 pin_clone() {
@@ -53,4 +55,11 @@ pushd package/community >/dev/null
   rm -rf wrtbwmon
   cp -r _wrtbwmon-repo/wrtbwmon wrtbwmon
   rm -rf _wrtbwmon-repo
+  # Honk：eBPF 透明代理核心 + LuCI（= kenzok8/small 的 honk / luci-app-honk）
+  # 预编译 core/doona 走 openwrt-honk releases（Makefile 内 HONK_SOURCE_TAG 钉死）
+  pin_clone https://github.com/kenzok8/openwrt-honk.git _honk-repo "$HONK_SHA"
+  rm -rf luci-app-honk honk
+  cp -r _honk-repo/luci-app-honk luci-app-honk
+  cp -r _honk-repo/honk honk
+  rm -rf _honk-repo
 popd >/dev/null
