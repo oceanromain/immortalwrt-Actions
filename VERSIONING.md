@@ -189,6 +189,17 @@ HONK_SHA=...   # kenzok8/openwrt-honk（= small 的 honk + luci-app-honk）
 - `.config`：`CONFIG_PACKAGE_luci-app-honk=y`、`CONFIG_PACKAGE_honk=y`；其余 DEPENDS（`kmod-sched-bpf`、`v2ray-geoip/geosite`、`ucode-mod-socket` 等）由构建期 `make defconfig` 拉入。
 - 无 custom 覆盖、无 patches 锚点；升级只改 `HONK_SHA`。
 
+### Honk 缺内核 BTF（2026-12-06）
+
+- 现象：刷入 `5516f11` 固件后 Honk 报缺少内核 BTF；`/sys/kernel/btf/vmlinux` 不存在。
+- 根因：`.config` 有 `CONFIG_KERNEL_DEBUG_INFO=y` 但同时 `CONFIG_KERNEL_DEBUG_INFO_REDUCED=y`，而 `KERNEL_DEBUG_INFO_BTF` **depends on** `KERNEL_DEBUG_INFO && !KERNEL_DEBUG_INFO_REDUCED`，BTF 未编进内核。官方 ImmortalWrt 仅在 `BUILDBOT=y` 的 x86_64 默认开 BTF；本仓 `CONFIG_BUILDBOT is not set`。
+- 修法（自编固件路径，见 [openwrt-honk build-firmware](https://kenzok8.github.io/openwrt-honk/build-firmware.html)）：
+  - `# CONFIG_KERNEL_DEBUG_INFO_REDUCED is not set`
+  - `CONFIG_KERNEL_DEBUG_INFO_BTF=y`（会 select host `DWARVES`/pahole）
+  - 顺带 `CONFIG_KERNEL_KPROBES=y` + `CONFIG_KERNEL_BPF_EVENTS=y`（UDP 内核路径观测；缺则降级、不挡启动）
+- 验收：开机 `ls -l /sys/kernel/btf/vmlinux` 有文件；LuCI Honk 系统检查 `btf_ok=1` / `btf_source=kernel`。
+- 不走 `vmlinux-btf` 外部包：自编开内置 BTF 即可，避免跟 snapshot 内核版本对不上。
+
 ## 新版本发布检查清单
 
 - [ ] 本地两轮 `make defconfig` 幂等

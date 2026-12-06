@@ -29,7 +29,7 @@
 | luci-app-openclash | 0.47.156 | OpenClash 代理 |
 | luci-app-passwall | 26.9.9-r1 | PassWall 代理 |
 | luci-app-homeproxy | LuCI feed pinned | ImmortalWrt 官方 sing-box 代理平台 |
-| luci-app-honk | 2026.12.04.3-r1 | Honk eBPF 透明代理（kenzok8/openwrt-honk，= small/luci-app-honk） |
+| luci-app-honk | 2026.12.04.3-r1 | Honk eBPF 透明代理（kenzok8/openwrt-honk；内核需 DEBUG_INFO_BTF） |
 | luci-app-tailscale-community | 26.252.03150 | Tailscale 组网 |
 | luci-app-zerotier | 26.252.03150 | ZeroTier 组网 |
 | luci-app-softethervpn | 26.252.03150 | SoftEther VPN（server/client/bridge） |
