@@ -74,6 +74,7 @@ git push -f origin main
 - 2026-12-02：Feed Pin Sync 定时改为 **mode=main + 自动 Builder**（有 pin 变更才写/编；手动默认仍 `mode=pr`）。
 - 2026-12-02：定时收口为 **周一 02:00 北京** 仅 Feed Pin Sync；Upstream Checker 去掉 schedule，避免同日双编。
 - 2026-12-14：Feed Pin Sync 定时改为 **周六 02:00 北京**（cron `0 18 * * 5` = 周五 18:00 UTC）。
+- 2026-12-14：Feed Pin Sync **手动默认**改为与定时一致：`mode=main` + `open_builder=true`（仍可选 `pr`/`check`）。
 
 ### 如何跟随上游（日常）
 
@@ -85,16 +86,18 @@ git push -f origin main
 - core 周更不自动编；需要时手动跑 **Upstream Checker** 或 **ImmortalWrt Builder**
 - 失败回退 pin 见下文「只回退官方 feed pin」；关注 Builder 的 `Load custom configuration`
 
-**手动：仍可 PR 审阅**
+**手动：默认与定时相同（写 main + 可编译）**
+
+1. Actions → **Feed Pin Sync** → Run workflow（默认 `mode=main`，`open_builder=true`）
+2. 有 pin 漂移则直接提交 main，并自动触发 **ImmortalWrt Builder**
+3. 需要先审阅时，把 `mode` 改成 `pr`；只要检查不写库则选 `check`
+4. 全绿 + 实机冒烟后，可选打 `vN` 标签
+
+**手动：PR 审阅（可选）**
 
 1. Actions → **Feed Pin Sync** → Run workflow → `mode=pr`（开/更新 `chore/feed-pins-auto`）
 2. 审 packages/luci/routing 短 SHA → 合并 main
-3. Actions → **ImmortalWrt Builder** → Run workflow
-4. 全绿 + 实机冒烟后，可选打 `vN` 标签
-
-**手动：直接写 main + 可选编译**
-
-Feed Pin Sync → `mode=main`，勾选 `open_builder` 则 bump 后立即编。
+3. 若合并时未编过，再跑 **ImmortalWrt Builder**
 
 **本地一手办：**
 

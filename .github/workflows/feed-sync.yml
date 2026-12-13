@@ -4,7 +4,7 @@
 #
 # 定时（周六 02:00 北京）：mode=main + 有 pin 变更则自动触发 ImmortalWrt Builder。
 # 每次运行刷新 README LuCI/核心组件版本表（来自最新 Release manifest）。
-# 手动：默认 mode=pr；mode=main 时可勾选 open_builder。
+# 手动：默认同样 mode=main + open_builder=true；需要审阅时可改选 mode=pr / check。
 #
 # workflow_dispatch 的 SHA 输入只经 env 传入，并在脚本侧用
 # expand_sha/gh api 校验为合法 commit，避免 shell 拼接注入。
@@ -20,10 +20,10 @@ on:
         description: check=只报告；pr=有漂移则开/更新 PR；main=直接提交 main
         type: choice
         options:
-          - check
-          - pr
           - main
-        default: pr
+          - pr
+          - check
+        default: main
       packages_sha:
         description: 可选，覆盖 packages pin（短/长 SHA）；空=上游 master tip
         required: false
@@ -37,9 +37,9 @@ on:
         required: false
         default: ''
       open_builder:
-        description: 写入 main 成功后是否触发 ImmortalWrt Builder（定时恒为 true）
+        description: 写入 main 成功后是否触发 ImmortalWrt Builder（定时与手动默认均为 true）
         type: boolean
-        default: false
+        default: true
 
 permissions:
   contents: write

@@ -113,7 +113,7 @@ Actions → **ImmortalWrt Builder** → Run workflow。编译约 2–3 小时，
 | 节奏 | 工作流 | 作用 |
 |---|---|---|
 | 周六 02:00 北京 | **Feed Pin Sync** | 官方 feed pin 落后 tip → bump `feeds.conf.default` 到 main → 自动触发 Builder；并刷新 README LuCI/核心组件版本与更新时间；无 pin 漂移仍可只更新 README |
-| 手动 | **ImmortalWrt Builder** / Upstream Checker / Feed Pin Sync | 随时出固件；Checker 可查 core 是否需编；Feed Sync 默认可 `mode=pr` |
+| 手动 | **ImmortalWrt Builder** / Upstream Checker / Feed Pin Sync | 随时出固件；Checker 可查 core 是否需编；Feed Sync 默认 `mode=main` + `open_builder`（可改选 `pr`/`check`） |
 
 本地快速对齐官方 feed：
 
