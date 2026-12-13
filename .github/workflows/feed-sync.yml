@@ -2,7 +2,7 @@
 # 构建仍只消费 feeds.conf.default 里的 URL^commit（稳）；
 # 本工作流负责把 pin 对齐 tip（新），不自动改第三方 diy-part1 SHA。
 #
-# 定时（周一 02:00 北京）：mode=main + 有 pin 变更则自动触发 ImmortalWrt Builder。
+# 定时（周六 02:00 北京）：mode=main + 有 pin 变更则自动触发 ImmortalWrt Builder。
 # 每次运行刷新 README LuCI/核心组件版本表（来自最新 Release manifest）。
 # 手动：默认 mode=pr；mode=main 时可勾选 open_builder。
 #
@@ -12,8 +12,8 @@ name: Feed Pin Sync
 
 on:
   schedule:
-    # 每周一 02:00 北京时间 = 周日 18:00 UTC（CST=UTC+8）
-    - cron: '0 18 * * 0'
+    # 每周六 02:00 北京时间 = 周五 18:00 UTC（CST=UTC+8）
+    - cron: '0 18 * * 5'
   workflow_dispatch:
     inputs:
       mode:
