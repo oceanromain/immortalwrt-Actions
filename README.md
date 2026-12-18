@@ -24,8 +24,8 @@
 
 ## 内置软件与版本
 
-> **表更新时间（北京）**：`2026-12-14 09:25 CST`  ·  **触发**：ImmortalWrt Builder  ·  **版本来源 Release**：[`2026.12.14-0924`](https://github.com/oceanromain/immortalwrt-Actions/releases/tag/2026.12.14-0924) （发布于 `2026-12-14 09:25 CST`）  
-> **官方 feed pin**：2026-12-14 06:45 CST · packages=`aac448d26943` luci=`f510ed8fb75c` routing=`ea8633da9c46`  
+> **表更新时间（北京）**：`2026-12-19 05:49 CST`  ·  **触发**：Feed Pin Sync  ·  **版本来源 Release**：[`2026.12.14-0924`](https://github.com/oceanromain/immortalwrt-Actions/releases/tag/2026.12.14-0924) （发布于 `2026-12-14 09:25 CST`）  
+> **官方 feed pin**：2026-12-19 05:49 CST · packages=`1b1c520da8b5` luci=`5ee584a3bab1` routing=`ea8633da9c46`  
 > 版本以该 Release 的 `*.manifest` 为准；Feed Pin Sync 会刷新本表。pin 变更后若尚未编出新固件，表内仍为最近一次成功构建的版本。
 
 ### LuCI 应用
