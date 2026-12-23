@@ -24,7 +24,7 @@
 
 ## 内置软件与版本
 
-> **表更新时间（北京）**：`2026-12-19 09:28 CST`  ·  **触发**：ImmortalWrt Builder  ·  **版本来源 Release**：[`2026.12.19-0927`](https://github.com/oceanromain/immortalwrt-Actions/releases/tag/2026.12.19-0927) （发布于 `2026-12-19 09:28 CST`）  
+> **表更新时间（北京）**：`2026-12-23 14:19 CST`  ·  **触发**：manual  ·  **版本来源 Release**：[`2026.12.19-0927`](https://github.com/oceanromain/immortalwrt-Actions/releases/tag/2026.12.19-0927) （发布于 `2026-12-19 09:28 CST`）  
 > **官方 feed pin**：2026-12-19 05:49 CST · packages=`1b1c520da8b5` luci=`5ee584a3bab1` routing=`ea8633da9c46`  
 > 版本以该 Release 的 `*.manifest` 为准；Feed Pin Sync 会刷新本表。pin 变更后若尚未编出新固件，表内仍为最近一次成功构建的版本。
 
@@ -36,6 +36,7 @@
 | luci-app-passwall | 26.12.13-r1 | 2026-12-19 09:28 CST | PassWall 代理 |
 | luci-app-homeproxy | 26.349.10252~5ee584a | 2026-12-19 09:28 CST | ImmortalWrt 官方 sing-box 代理平台 |
 | luci-app-honk | 2026.12.04.3-r1 | 2026-12-19 09:28 CST | Honk eBPF 透明代理（kenzok8/openwrt-honk；内核需 DEBUG_INFO_BTF） |
+| luci-app-tower | — | 2026-12-19 09:28 CST | Tower 订阅/规则整理与客户端配置导出（kenzok8/openwrt-tower） |
 | luci-app-tailscale-community | 26.349.10252~5ee584a | 2026-12-19 09:28 CST | Tailscale 组网 |
 | luci-app-zerotier | 26.349.10252~5ee584a | 2026-12-19 09:28 CST | ZeroTier 组网 |
 | luci-app-softethervpn | 26.349.10252~5ee584a | 2026-12-19 09:28 CST | SoftEther VPN（server/client/bridge） |
@@ -64,6 +65,7 @@
 | vlmcsd | 2020.03.30~e5990804-r8 | 2026-12-19 09:28 CST |  |
 | lucky | 2.27.2-r1 | 2026-12-19 09:28 CST |  |
 | honk | 2026.12.04.3-r2 | 2026-12-19 09:28 CST |  |
+| tower | — | 2026-12-19 09:28 CST |  |
 | xray-core | 26.11.9-r1 | 2026-12-19 09:28 CST |  |
 | sing-box | 1.14.9-r1 | 2026-12-19 09:28 CST |  |
 | chinadns-ng | 2025.08.09-r1 | 2026-12-19 09:28 CST |  |
