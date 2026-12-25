@@ -1,9 +1,9 @@
 # Official ImmortalWrt/OpenWrt feeds — pinned with OpenWrt src-git URL^commit.
 # Keeps builds reproducible; bump with: scripts/sync-feed-pins.sh write
-# Last synced (UTC): 2026-12-18T21:49:54Z
-# packages 1b1c520da8b5249c6c902e42bf6685c21c5e4d55
-# luci     5ee584a3bab1e8766c1adc9e0aae260ee766584d
-# routing  ea8633da9c461a9bdc62a0323439d31180762e03
-src-git packages https://github.com/immortalwrt/packages.git^1b1c520da8b5249c6c902e42bf6685c21c5e4d55
-src-git luci https://github.com/immortalwrt/luci.git^5ee584a3bab1e8766c1adc9e0aae260ee766584d
-src-git routing https://github.com/openwrt/routing.git^ea8633da9c461a9bdc62a0323439d31180762e03
+# Last synced (UTC): 2026-12-25T22:42:46Z
+# packages 2ae29a3b91592a597af54299b48e99dd47d888fd
+# luci     d350e7c51abb1a82488bc9c90ba65e4c5604e8b9
+# routing  235caee63b9e170eb9241166d48fb9f7b6f7a1ae
+src-git packages https://github.com/immortalwrt/packages.git^2ae29a3b91592a597af54299b48e99dd47d888fd
+src-git luci https://github.com/immortalwrt/luci.git^d350e7c51abb1a82488bc9c90ba65e4c5604e8b9
+src-git routing https://github.com/openwrt/routing.git^235caee63b9e170eb9241166d48fb9f7b6f7a1ae
