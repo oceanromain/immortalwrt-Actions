@@ -36,7 +36,7 @@
 | luci-app-passwall | 26.12.13-r1 | 2026-12-23 18:43 CST | PassWall 代理 |
 | luci-app-homeproxy | 26.349.10252~5ee584a | 2026-12-23 18:43 CST | ImmortalWrt 官方 sing-box 代理平台 |
 | luci-app-honk | 2026.12.04.3-r1 | 2026-12-23 18:43 CST | Honk eBPF 透明代理（kenzok8/openwrt-honk；内核需 DEBUG_INFO_BTF） |
-| luci-app-tower | 2026.11.05-r5 | 2026-12-23 18:43 CST | Tower 订阅/规则整理与客户端配置导出（kenzok8/openwrt-tower） |
+| luci-app-tower | 2026.11.05-r5 | 2026-12-23 18:43 CST | Tower 订阅/规则整理与客户端配置导出（oceanromain/openwrt-tower） |
 | luci-app-tailscale-community | 26.349.10252~5ee584a | 2026-12-23 18:43 CST | Tailscale 组网 |
 | luci-app-zerotier | 26.349.10252~5ee584a | 2026-12-23 18:43 CST | ZeroTier 组网 |
 | luci-app-softethervpn | 26.349.10252~5ee584a | 2026-12-23 18:43 CST | SoftEther VPN（server/client/bridge） |

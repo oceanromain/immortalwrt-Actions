@@ -16,8 +16,9 @@ TURBOACC_SHA=530092c532839efb96e9f328d34dbf3adff4b557
 WRTBWMON_SHA=f82f9b393842d2113c3253a4902af50bfc757e1a
 # Honk：kenzok8/small 的 luci-app-honk + honk 同源自 openwrt-honk（专用包仓，更小可 pin）
 HONK_SHA=b7ef11bcc8c2a1033ee99f62ea6663deb9f2e64e
-# Tower：订阅/规则整理 + 导出给 OpenClash/Nikki/dae/Honk 等（kenzok8/openwrt-tower）
-TOWER_SHA=e7427190b7a81826f2d5109b17ec6dd02ae7eb91
+# Tower：订阅/规则整理 + 导出给 OpenClash/Nikki/dae/Honk 等
+# 使用自有 fork（修复 OpenClash Trojan sni + fake-ip 代理域名），上游同源 kenzok8/openwrt-tower
+TOWER_SHA=a4f5daffb623795acf9fb7a920887a38a593c77c
 
 # clone 并检出到指定 SHA，校验失败即中止构建
 pin_clone() {
@@ -65,7 +66,7 @@ pushd package/community >/dev/null
   cp -r _honk-repo/honk honk
   rm -rf _honk-repo
   # Tower：Go 后端 + LuCI（订阅/规则/导出；依赖 packages feed 的 golang/host）
-  pin_clone https://github.com/kenzok8/openwrt-tower.git _tower-repo "$TOWER_SHA"
+  pin_clone https://github.com/oceanromain/openwrt-tower.git _tower-repo "$TOWER_SHA"
   rm -rf luci-app-tower tower
   cp -r _tower-repo/luci-app-tower luci-app-tower
   cp -r _tower-repo/tower tower

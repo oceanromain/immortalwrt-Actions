@@ -192,7 +192,7 @@ luci_rows = [
     ("luci-app-passwall", pkg(pkgs, "luci-app-passwall"), "PassWall 代理"),
     ("luci-app-homeproxy", pkg(pkgs, "luci-app-homeproxy"), "ImmortalWrt 官方 sing-box 代理平台"),
     ("luci-app-honk", pkg(pkgs, "luci-app-honk"), "Honk eBPF 透明代理（kenzok8/openwrt-honk；内核需 DEBUG_INFO_BTF）"),
-    ("luci-app-tower", pkg(pkgs, "luci-app-tower"), "Tower 订阅/规则整理与客户端配置导出（kenzok8/openwrt-tower）"),
+    ("luci-app-tower", pkg(pkgs, "luci-app-tower"), "Tower 订阅/规则整理与客户端配置导出（oceanromain/openwrt-tower）"),
     ("luci-app-tailscale-community", pkg(pkgs, "luci-app-tailscale-community"), "Tailscale 组网"),
     ("luci-app-zerotier", pkg(pkgs, "luci-app-zerotier"), "ZeroTier 组网"),
     ("luci-app-softethervpn", pkg(pkgs, "luci-app-softethervpn"), "SoftEther VPN（server/client/bridge）"),
