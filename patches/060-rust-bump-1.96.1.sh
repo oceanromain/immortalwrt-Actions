@@ -1,17 +1,20 @@
 #!/bin/bash
 # rust host 编译修复：1.96.0 → 1.96.1
-# 背景：feeds.conf.default 钉住的 immortalwrt/packages 6d68ffeb 中 lang/rust 为 1.96.0，
-#   其 Makefile 设 llvm.download-ci-llvm=true，依赖 ci-artifacts.rust-lang.org 上按
-#   rustc 源码 commit (ac68faa…) 存放的预编译 LLVM；Rust 官方定期清理旧构建工件，
-#   1.96.0 的 rust-dev tar.xz 已 404（run 43910669430，2026-11-16），x.py 报
-#   "failed to download llvm from ci"，rust [host] 失败导致 world Error 2。
-# 策略：仅命中 1.96.0/release2/已知 hash 时把 Makefile 升到 1.96.1（immortalwrt/packages
-#   master 已于 2026-11-11 经 "Merge Official Source" 合入，1.96.1 CI 工件实测 HTTP 200）；
-#   其他版本一律 no-op，feed pin 前移后本脚本自动旁路。
+# 背景：旧 packages pin 中 lang/rust 为 1.96.0，Makefile 设 llvm.download-ci-llvm=true，
+#   依赖 ci-artifacts.rust-lang.org 上按 rustc 源码 commit 存放的预编译 LLVM；官方清理旧
+#   工件后 1.96.0 的 rust-dev tar.xz 404，x.py 报 "failed to download llvm from ci"。
+# 策略：
+#   - Makefile 不存在：packages 已移除 rust/host（改由 ImmortalWrt/OpenWrt 树内
+#     tools/rust 提供，见 immortalwrt/packages 3a9f8b5d「rust: remove the Rust toolchain」）
+#     → 直接 no-op。禁止再 exit 1，否则 Feed Pin Sync 前移后 diy-part2 必挂。
+#   - 仅命中 1.96.0/release2/已知 hash 时升到 1.96.1；其他版本 no-op。
 set -e
 
 MK="feeds/packages/lang/rust/Makefile"
-test -f "$MK" || { echo "rust Makefile 缺失：$MK" >&2; exit 1; }
+if [ ! -f "$MK" ]; then
+	echo "rust Makefile 已不在 packages feed（$MK），跳过 1.96.0→1.96.1 补丁（改用树内 tools/rust）"
+	exit 0
+fi
 
 if ! grep -q '^PKG_VERSION:=1.96.0$' "$MK"; then
 	echo "rust 非 1.96.0（当前 $(awk -F:= '/^PKG_VERSION:/{print $2}' "$MK")），跳过"
