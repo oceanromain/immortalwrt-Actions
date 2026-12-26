@@ -24,7 +24,7 @@
 
 ## 内置软件与版本
 
-> **表更新时间（北京）**：`2026-12-26 16:34 CST`  ·  **触发**：ImmortalWrt Builder  ·  **版本来源 Release**：[`2026.12.26-1634`](https://github.com/oceanromain/immortalwrt-Actions/releases/tag/2026.12.26-1634) （发布于 `2026-12-26 16:34 CST`）  
+> **表更新时间（北京）**：`2026-12-26 20:11 CST`  ·  **触发**：ImmortalWrt Builder  ·  **版本来源 Release**：[`2026.12.26-2011`](https://github.com/oceanromain/immortalwrt-Actions/releases/tag/2026.12.26-2011) （发布于 `2026-12-26 20:11 CST`）  
 > **官方 feed pin**：2026-12-26 06:42 CST · packages=`2ae29a3b9159` luci=`d350e7c51abb` routing=`235caee63b9e`  
 > 版本以该 Release 的 `*.manifest` 为准；Feed Pin Sync 会刷新本表。pin 变更后若尚未编出新固件，表内仍为最近一次成功构建的版本。
 
@@ -32,58 +32,58 @@
 
 | 软件 | 版本 | 更新时间 | 说明 |
 |---|---|---|---|
-| luci-app-openclash | 0.48.002 | 2026-12-26 16:34 CST | OpenClash 代理 |
-| luci-app-passwall | 26.12.13-r1 | 2026-12-26 16:34 CST | PassWall 代理 |
-| luci-app-homeproxy | 26.358.33286~d350e7c | 2026-12-26 16:34 CST | ImmortalWrt 官方 sing-box 代理平台 |
-| luci-app-honk | 2026.12.04.3-r1 | 2026-12-26 16:34 CST | Honk eBPF 透明代理（kenzok8/openwrt-honk；内核需 DEBUG_INFO_BTF） |
-| luci-app-tower | 2026.11.05-r6 | 2026-12-26 16:34 CST | Tower 订阅/规则整理与客户端配置导出（oceanromain/openwrt-tower） |
-| luci-app-tailscale-community | 26.358.33286~d350e7c | 2026-12-26 16:34 CST | Tailscale 组网 |
-| luci-app-zerotier | 26.358.33286~d350e7c | 2026-12-26 16:34 CST | ZeroTier 组网 |
-| luci-app-softethervpn | 26.358.33286~d350e7c | 2026-12-26 16:34 CST | SoftEther VPN（server/client/bridge） |
-| luci-proto-wireguard | 26.358.33286~d350e7c | 2026-12-26 16:34 CST | WireGuard 协议支持 |
-| luci-app-vlmcsd | 26.358.33286~d350e7c | 2026-12-26 16:34 CST | KMS 激活服务 |
-| luci-app-lucky | 2.2.2-r1 | 2026-12-26 16:34 CST | Lucky（动态域名/端口转发等） |
-| luci-app-pushbot | 6.00-r29 | 2026-12-26 16:34 CST | 多渠道消息推送 |
-| luci-app-turboacc | 1.4-r1 | 2026-12-26 16:34 CST | 流量转发加速/BBR/FullCONE |
-| luci-app-upnp | 26.358.33286~d350e7c | 2026-12-26 16:34 CST | UPnP（miniupnpd-nftables） |
-| luci-app-nlbwmon | 26.358.33286~d350e7c | 2026-12-26 16:34 CST | 流量带宽统计 |
-| luci-app-advanced-reboot | 1.1.2-r6 | 2026-12-26 16:34 CST | 高级重启/备用分区 |
-| luci-app-filemanager | 26.358.33286~d350e7c | 2026-12-26 16:34 CST | 文件管理 |
-| luci-app-ramfree | 26.358.33286~d350e7c | 2026-12-26 16:34 CST | 释放内存 |
-| luci-app-tcpdump | 1.0-r2 | 2026-12-26 16:34 CST | 抓包 |
-| luci-app-snmpd | 26.358.33286~d350e7c | 2026-12-26 16:34 CST | SNMP |
-| luci-app-zabbix-agent | 1.0.0-r1 | 2026-12-26 16:34 CST | Zabbix Agent 配置界面（compat patched） |
+| luci-app-openclash | 0.48.002 | 2026-12-26 20:11 CST | OpenClash 代理 |
+| luci-app-passwall | 26.12.13-r1 | 2026-12-26 20:11 CST | PassWall 代理 |
+| luci-app-homeproxy | 26.358.33286~d350e7c | 2026-12-26 20:11 CST | ImmortalWrt 官方 sing-box 代理平台 |
+| luci-app-honk | 2026.12.04.3-r1 | 2026-12-26 20:11 CST | Honk eBPF 透明代理（kenzok8/openwrt-honk；内核需 DEBUG_INFO_BTF） |
+| luci-app-tower | 2026.11.05-r7 | 2026-12-26 20:11 CST | Tower 订阅/规则整理与客户端配置导出（oceanromain/openwrt-tower） |
+| luci-app-tailscale-community | 26.358.33286~d350e7c | 2026-12-26 20:11 CST | Tailscale 组网 |
+| luci-app-zerotier | 26.358.33286~d350e7c | 2026-12-26 20:11 CST | ZeroTier 组网 |
+| luci-app-softethervpn | 26.358.33286~d350e7c | 2026-12-26 20:11 CST | SoftEther VPN（server/client/bridge） |
+| luci-proto-wireguard | 26.358.33286~d350e7c | 2026-12-26 20:11 CST | WireGuard 协议支持 |
+| luci-app-vlmcsd | 26.358.33286~d350e7c | 2026-12-26 20:11 CST | KMS 激活服务 |
+| luci-app-lucky | 2.2.2-r1 | 2026-12-26 20:11 CST | Lucky（动态域名/端口转发等） |
+| luci-app-pushbot | 6.00-r29 | 2026-12-26 20:11 CST | 多渠道消息推送 |
+| luci-app-turboacc | 1.4-r1 | 2026-12-26 20:11 CST | 流量转发加速/BBR/FullCONE |
+| luci-app-upnp | 26.358.33286~d350e7c | 2026-12-26 20:11 CST | UPnP（miniupnpd-nftables） |
+| luci-app-nlbwmon | 26.358.33286~d350e7c | 2026-12-26 20:11 CST | 流量带宽统计 |
+| luci-app-advanced-reboot | 1.1.2-r6 | 2026-12-26 20:11 CST | 高级重启/备用分区 |
+| luci-app-filemanager | 26.358.33286~d350e7c | 2026-12-26 20:11 CST | 文件管理 |
+| luci-app-ramfree | 26.358.33286~d350e7c | 2026-12-26 20:11 CST | 释放内存 |
+| luci-app-tcpdump | 1.0-r2 | 2026-12-26 20:11 CST | 抓包 |
+| luci-app-snmpd | 26.358.33286~d350e7c | 2026-12-26 20:11 CST | SNMP |
+| luci-app-zabbix-agent | 1.0.0-r1 | 2026-12-26 20:11 CST | Zabbix Agent 配置界面（compat patched） |
 
 ### 后端 / 核心组件
 
 | 软件 | 版本 | 更新时间 | 说明 |
 |---|---|---|---|
-| tailscale | 1.106.5-r1 | 2026-12-26 16:34 CST |  |
-| zerotier | 1.16.2-r2 | 2026-12-26 16:34 CST |  |
-| softethervpn5（server/client/bridge/libs） | 5.2.5188-r1 | 2026-12-26 16:34 CST |  |
-| wireguard-tools / kmod-wireguard | 1.0.20260223-r5 / 6.18.68-r1 | 2026-12-26 16:34 CST |  |
-| vlmcsd | 2020.03.30~e5990804-r8 | 2026-12-26 16:34 CST |  |
-| lucky | 2.27.2-r1 | 2026-12-26 16:34 CST |  |
-| honk | 2026.12.04.3-r2 | 2026-12-26 16:34 CST |  |
-| tower | 1.1.7-r2 | 2026-12-26 16:34 CST |  |
-| xray-core | 26.11.9-r1 | 2026-12-26 16:34 CST |  |
-| sing-box | 1.14.10-r1 | 2026-12-26 16:34 CST |  |
-| chinadns-ng | 2025.08.09-r1 | 2026-12-26 16:34 CST |  |
-| haproxy | 3.4.9-r1 | 2026-12-26 16:34 CST |  |
-| shadowsocks-rust（sslocal/ssserver） | 1.24.0-r3 | 2026-12-26 16:34 CST |  |
-| miniupnpd-nftables | 2.3.11-r1 | 2026-12-26 16:34 CST |  |
-| nlbwmon | 2025.06.02~29236be6-r2 | 2026-12-26 16:34 CST |  |
-| qemu-ga | 11.1.3-r1 | 2026-12-26 16:34 CST |  |
-| zabbix-agentd | 8.0.0-r1 | 2026-12-26 16:34 CST |  |
-| snmpd-nossl | 5.9.5.2-r8 | 2026-12-26 16:34 CST |  |
-| tcpdump | 4.99.7-r1 | 2026-12-26 16:34 CST |  |
-| curl | 8.24.0-r1 | 2026-12-26 16:34 CST |  |
-| wget-ssl | 1.25.0-r5 | 2026-12-26 16:34 CST |  |
-| openssh-client / -client-utils / -sftp-server / -keygen | 10.6_p2-r3 | 2026-12-26 16:34 CST |  |
-| kmod-nft-offload / kmod-tcp-bbr | 6.18.68-r1 / 6.18.68-r1 | 2026-12-26 16:34 CST |  |
-| kmod-nft-fullcone | 6.18.68.2023.05.17~07d93b62-r4 | 2026-12-26 16:34 CST |  |
-| zoneinfo-asia | 2026f-r1 | 2026-12-26 16:34 CST |  |
-| wrtbwmon / iptables-nft | 1.2.1-r3 / 1.8.10-r3 | 2026-12-26 16:34 CST | PushBot 客户端流量统计（iptables 记账后端） |
+| tailscale | 1.106.5-r1 | 2026-12-26 20:11 CST |  |
+| zerotier | 1.16.2-r2 | 2026-12-26 20:11 CST |  |
+| softethervpn5（server/client/bridge/libs） | 5.2.5188-r1 | 2026-12-26 20:11 CST |  |
+| wireguard-tools / kmod-wireguard | 1.0.20260223-r5 / 6.18.68-r1 | 2026-12-26 20:11 CST |  |
+| vlmcsd | 2020.03.30~e5990804-r8 | 2026-12-26 20:11 CST |  |
+| lucky | 2.27.2-r1 | 2026-12-26 20:11 CST |  |
+| honk | 2026.12.04.3-r2 | 2026-12-26 20:11 CST |  |
+| tower | 1.1.7-r3 | 2026-12-26 20:11 CST |  |
+| xray-core | 26.11.9-r1 | 2026-12-26 20:11 CST |  |
+| sing-box | 1.14.10-r1 | 2026-12-26 20:11 CST |  |
+| chinadns-ng | 2025.08.09-r1 | 2026-12-26 20:11 CST |  |
+| haproxy | 3.4.9-r1 | 2026-12-26 20:11 CST |  |
+| shadowsocks-rust（sslocal/ssserver） | 1.24.0-r3 | 2026-12-26 20:11 CST |  |
+| miniupnpd-nftables | 2.3.11-r1 | 2026-12-26 20:11 CST |  |
+| nlbwmon | 2025.06.02~29236be6-r2 | 2026-12-26 20:11 CST |  |
+| qemu-ga | 11.1.3-r1 | 2026-12-26 20:11 CST |  |
+| zabbix-agentd | 8.0.0-r1 | 2026-12-26 20:11 CST |  |
+| snmpd-nossl | 5.9.5.2-r8 | 2026-12-26 20:11 CST |  |
+| tcpdump | 4.99.7-r1 | 2026-12-26 20:11 CST |  |
+| curl | 8.24.0-r1 | 2026-12-26 20:11 CST |  |
+| wget-ssl | 1.25.0-r5 | 2026-12-26 20:11 CST |  |
+| openssh-client / -client-utils / -sftp-server / -keygen | 10.6_p2-r3 | 2026-12-26 20:11 CST |  |
+| kmod-nft-offload / kmod-tcp-bbr | 6.18.68-r1 / 6.18.68-r1 | 2026-12-26 20:11 CST |  |
+| kmod-nft-fullcone | 6.18.68.2023.05.17~07d93b62-r4 | 2026-12-26 20:11 CST |  |
+| zoneinfo-asia | 2026f-r1 | 2026-12-26 20:11 CST |  |
+| wrtbwmon / iptables-nft | 1.2.1-r3 / 1.8.10-r3 | 2026-12-26 20:11 CST | PushBot 客户端流量统计（iptables 记账后端） |
 
 <!-- END PACKAGE_VERSIONS -->
 ## 固件产物
