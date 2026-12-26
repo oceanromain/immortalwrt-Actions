@@ -211,7 +211,9 @@ TOWER_SHA=...  # oceanromain/openwrt-tower（fork；tower + luci-app-tower）
 ### Tower（luci-app-tower + tower）接入（2026-12-23；fork 修复 2026-12-26）
 
 - 来源：[oceanromain/openwrt-tower](https://github.com/oceanromain/openwrt-tower)（fork 自 [kenzok8/openwrt-tower](https://github.com/kenzok8/openwrt-tower)；「酱紫表 Tower」OpenWrt 适配）。
-- `diy-part1.sh` 锁定 commit `a4f5daffb623795acf9fb7a920887a38a593c77c`，拆出 `package/community/{tower,luci-app-tower}`。
+- `diy-part1.sh` 锁定 commit `d9c0835efba9dc0d41583e15f4f736a035b8ebeb`，拆出 `package/community/{tower,luci-app-tower}`。
+  - `a4f5daf`：OpenClash Trojan 一律 `sni`，节点 `server` 域名并入 `fake-ip-filter`。
+  - `d9c0835`：dae/Honk 模板允许无顶层 `subscription`（对齐 ruleset ef930c8942），预检按需注入。
 - fork 相对上游 tip `e742719` 的修复：OpenClash/mihomo 系 Trojan 导出改用 `sni`（不再误写 `servername`）；`fake-ip-filter` 并入代理 dial 域名（hosts 展开后不再输出 `hosts:` 时避免假 IP 拨号）。
 - 包版本（Makefile）：`tower 1.1.7-r2`、`luci-app-tower 2026.11.05-r6`；`tower` 为 Go 源码包（`PKG_BUILD_DEPENDS:=golang/host`，go.mod 要求 Go ≥1.24；当前 packages pin 默认 golang1.27 可编），运行时 `DEPENDS=+ca-bundle`；`luci-app-tower` 依赖 `+tower`。
 - `.config`：`CONFIG_PACKAGE_luci-app-tower=y`、`CONFIG_PACKAGE_tower=y`；`ca-bundle` 本仓已启用，其余由 `make defconfig` 拉入。
