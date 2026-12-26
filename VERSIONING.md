@@ -75,6 +75,7 @@ git push -f origin main
 - 2026-12-02：定时收口为 **周一 02:00 北京** 仅 Feed Pin Sync；Upstream Checker 去掉 schedule，避免同日双编。
 - 2026-12-14：Feed Pin Sync 定时改为 **周六 02:00 北京**（cron `0 18 * * 5` = 周五 18:00 UTC）。
 - 2026-12-14：Feed Pin Sync **手动默认**改为与定时一致：`mode=main` + `open_builder=true`（仍可选 `pr`/`check`）。
+- 2026-12-25：packages pin `2ae29a3b…` 起上游已删除 `lang/rust`（改用 ImmortalWrt 树内 `tools/rust`）；`patches/060` 在 Makefile 缺失时必须 no-op（旧逻辑 `exit 1` 会导致 Load custom configuration 必挂，见 run 51859148356 / 51867460096）。
 
 ### 如何跟随上游（日常）
 
