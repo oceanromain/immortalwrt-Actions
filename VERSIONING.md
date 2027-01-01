@@ -147,6 +147,7 @@ TURBOACC_SHA=...
 WRTBWMON_SHA=...
 HONK_SHA=...   # kenzok8/openwrt-honk（= small 的 honk + luci-app-honk）
 TOWER_SHA=...  # oceanromain/openwrt-tower（fork；tower + luci-app-tower）
+LXINWRT_SHA=... # 52Lxcloud/luci-theme-lxinwrt（必须 pin dist 产物）
 ```
 
 构建时每个源都精确检出到对应 SHA；对不上立即中止构建。
@@ -219,6 +220,16 @@ TOWER_SHA=...  # oceanromain/openwrt-tower（fork；tower + luci-app-tower）
 - `.config`：`CONFIG_PACKAGE_luci-app-tower=y`、`CONFIG_PACKAGE_tower=y`；`ca-bundle` 本仓已启用，其余由 `make defconfig` 拉入。
 - 无 custom 覆盖、无 patches 锚点；升级只改 `TOWER_SHA`（跟 fork tip，不跟 kenzok8 tip）。
 - 用途：路由器本地整理订阅/自建节点与分流方案，导出给 OpenClash / Nikki / Clashoo / Momo / dae / Honk 等；凭据不送在线转换站。
+
+### LxinWrt（luci-theme-lxinwrt）接入（2027-01-01）
+
+- 来源：[52Lxcloud/luci-theme-lxinwrt](https://github.com/52Lxcloud/luci-theme-lxinwrt)；官方固件接入说明要求拉 **`dist` 分支**（预构建静态资源）。`main` 为 Node/pnpm 源码树，**不能**当 OpenWrt 包 pin。
+- `diy-part1.sh` 锁定 `dist` tip `f701b1fb978e21a24992f977f690670c9029557d`（对应上游 release `1.0.0-r1` / 源提交说明 `d172b62`），落盘 `package/community/luci-theme-lxinwrt`（仓库根即包）。
+- 依赖：`LUCI_DEPENDS:=+luci-base`（本仓已启用）；`LUCI_PKGARCH:=all`。
+- `.config`：`CONFIG_PACKAGE_luci-theme-lxinwrt=y`，并保留 `CONFIG_PACKAGE_luci-theme-bootstrap=y`。
+- 默认主题：**不**首启启用。包内 `uci-defaults` 只 `set luci.themes.LxinWrt=/luci-static/lxinwrt`，不改 `luci.main.mediaurlbase`；刷机后仍用 bootstrap，可在 LuCI 里手动切换。
+- 无 custom 覆盖、无 patches 锚点；升级只改 `LXINWRT_SHA`（跟 **dist** tip / Release，不跟 `main`）。
+- 已知上游 issue：virtio 虚拟网卡仪表盘可能误显示为物理口且把 `speed=-1` 显示成 1 Mb/s（不影响主题切换本身）。
 
 ## 新版本发布检查清单
 

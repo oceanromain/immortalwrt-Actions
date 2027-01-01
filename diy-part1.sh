@@ -19,6 +19,8 @@ HONK_SHA=b7ef11bcc8c2a1033ee99f62ea6663deb9f2e64e
 # Tower：订阅/规则整理 + 导出给 OpenClash/Nikki/dae/Honk 等
 # 使用自有 fork（修复 OpenClash Trojan sni + fake-ip 代理域名），上游同源 kenzok8/openwrt-tower
 TOWER_SHA=d9c0835efba9dc0d41583e15f4f736a035b8ebeb
+# LxinWrt 主题：必须 pin dist 产物分支（main 是 Node/pnpm 源码树，无 htdocs）
+LXINWRT_SHA=f701b1fb978e21a24992f977f690670c9029557d
 
 # clone 并检出到指定 SHA，校验失败即中止构建
 pin_clone() {
@@ -71,4 +73,6 @@ pushd package/community >/dev/null
   cp -r _tower-repo/luci-app-tower luci-app-tower
   cp -r _tower-repo/tower tower
   rm -rf _tower-repo
+  # LxinWrt 主题（仓库根即包；pin dist SHA。uci-defaults 只注册主题，不改默认 mediaurlbase）
+  pin_clone https://github.com/52Lxcloud/luci-theme-lxinwrt.git luci-theme-lxinwrt "$LXINWRT_SHA"
 popd >/dev/null

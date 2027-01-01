@@ -201,6 +201,7 @@ luci_rows = [
     ("luci-app-lucky", pkg(pkgs, "luci-app-lucky"), "Lucky（动态域名/端口转发等）"),
     ("luci-app-pushbot", pkg(pkgs, "luci-app-pushbot"), "多渠道消息推送"),
     ("luci-app-turboacc", pkg(pkgs, "luci-app-turboacc"), "流量转发加速/BBR/FullCONE"),
+    ("luci-theme-lxinwrt", pkg(pkgs, "luci-theme-lxinwrt"), "LxinWrt 极简主题（52Lxcloud dist；打包可选，不默认启用）"),
     ("luci-app-upnp", pkg(pkgs, "luci-app-upnp"), "UPnP（miniupnpd-nftables）"),
     ("luci-app-nlbwmon", pkg(pkgs, "luci-app-nlbwmon"), "流量带宽统计"),
     ("luci-app-advanced-reboot", pkg(pkgs, "luci-app-advanced-reboot"), "高级重启/备用分区"),
